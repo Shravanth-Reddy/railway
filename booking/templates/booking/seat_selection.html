@@ -1,0 +1,25 @@
+{% extends 'booking/base.html' %}
+{% block content %}
+
+<h2>Select Seats - {{ train_class.get_class_code_display }}</h2>
+
+{% if error %}
+    <p class="error">{{ error }}</p>
+{% endif %}
+
+<form method="post">
+    {% csrf_token %}
+
+    <div class="seat-grid">
+        {% for seat in seats %}
+            <label class="seat {% if seat.is_booked %} booked {% endif %}">
+                <input type="checkbox" name="seat" value="{{ seat.seat_no }}" {% if seat.is_booked %} disabled {% endif %}>
+                {{ seat.seat_no }}
+            </label>
+        {% endfor %}
+    </div>
+
+    <button class="btn">Continue</button>
+</form>
+
+{% endblock %}

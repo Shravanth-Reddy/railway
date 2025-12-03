@@ -1,0 +1,18 @@
+{% extends 'booking/base.html' %}
+{% block content %}
+
+<h2>Search Results</h2>
+
+{% if trains %}
+    {% for train in trains %}
+        <div class="result-card">
+            <h3>{{ train.name }} ({{ train.number }})</h3>
+            <p>{{ train.source }} → {{ train.destination }}</p>
+            <a href="{% url 'booking:train_detail' train.id %}">View Train</a>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>No trains found.</p>
+{% endif %}
+
+{% endblock %}

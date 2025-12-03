@@ -1,0 +1,20 @@
+{% extends 'booking/base.html' %}
+{% block content %}
+
+<div class="card auth-card">
+    <h2>Create Account</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button class="btn">Create Account</button>
+    </form>
+
+    <p style="margin-top:10px;">
+        Already have an account?
+        <a href="{% url 'booking:login' %}">Login</a>
+    </p>
+</div>
+
+{% endblock %}

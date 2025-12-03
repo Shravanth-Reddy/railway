@@ -1,0 +1,33 @@
+{% extends 'booking/base.html' %}
+{% block content %}
+
+<h2>Search Train</h2>
+
+<form action="{% url 'booking:search' %}" method="get" class="card" style="width:450px;">
+    <label>From Station</label>
+    <input type="text" name="from" required>
+
+    <label>To Station</label>
+    <input type="text" name="to" required>
+
+    <label>Date of Journey</label>
+    <input type="date" name="date" required>
+
+    <button class="btn">Search</button>
+</form>
+
+<h3>Popular Trains</h3>
+
+{% if trains %}
+    {% for t in trains %}
+        <div class="result-card">
+            <h3>{{ t.name }}</h3>
+            <p>{{ t.source }} → {{ t.destination }}</p>
+            <a href="{% url 'booking:train_detail' t.id %}">View Details</a>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>No trains available now.</p>
+{% endif %}
+
+{% endblock %}

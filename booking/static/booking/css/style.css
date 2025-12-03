@@ -1,0 +1,231 @@
+/* GLOBAL STYLES */
+body {
+    margin: 0;
+    padding: 0;
+    background: #e7f0ff;
+    font-family: "Poppins", sans-serif;
+    color: #003366;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+h1, h2, h3, h4, h5 {
+    margin: 0;
+    padding: 0;
+}
+
+/* NAVBAR */
+.topbar {
+    width: 100%;
+    background: #003366;
+    color: white;
+    padding: 14px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.topbar .logo {
+    font-weight: 700;
+    font-size: 20px;
+}
+
+.topbar .links a {
+    color: white;
+    margin-left: 14px;
+    font-weight: 500;
+}
+
+.topbar .links a:hover {
+    text-decoration: underline;
+}
+
+/* GENERAL CARD */
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0px 8px 18px rgba(0, 0, 0, 0.12);
+    width: 380px;
+    margin: 30px auto;
+}
+
+/* BUTTONS */
+.btn {
+    background: #0b4bb4;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 25px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 10px;
+    transition: 0.25s;
+}
+
+.btn:hover {
+    background: #082f7b;
+}
+
+/* INPUTS */
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #aac2df;
+    outline: none;
+    font-size: 15px;
+}
+
+input:focus, select:focus {
+    border-color: #0b4bb4;
+    box-shadow: 0px 0px 4px #0b4bb4;
+}
+
+/* AUTH CARDS */
+.auth-card {
+    max-width: 380px;
+}
+
+/* SEARCH RESULTS */
+.result-card {
+    background: white;
+    margin: 12px 0;
+    padding: 20px;
+    border-radius: 12px;
+    border-left: 5px solid #0b4bb4;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.08);
+}
+
+.result-card a {
+    background: #003366;
+    color: white;
+    padding: 10px 16px;
+    display: inline-block;
+    margin-top: 10px;
+    border-radius: 20px;
+}
+
+/* TRAIN CLASS SELECTOR */
+.class-card {
+    background: white;
+    padding: 18px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+}
+
+.class-card h4 {
+    margin-bottom: 8px;
+}
+
+.class-card a {
+    background: #0b4bb4;
+    padding: 10px 16px;
+    color: white;
+    border-radius: 20px;
+    margin-top: 8px;
+    display: inline-block;
+}
+
+/* SEAT SELECTION */
+.seat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.seat {
+    padding: 12px 0;
+    background: #f2f6ff;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    border: 1px solid #aac2df;
+}
+
+.seat input {
+    display: none;
+}
+
+.seat:hover {
+    background: #d3e2ff;
+}
+
+/* SELECTED SEAT */
+.seat.selected {
+    background: #0b4bb4;
+    color: white;
+    border-color: #003366;
+}
+
+/* BOOKED SEAT */
+.seat.booked {
+    background: #cccccc;
+    color: #666;
+    border-color: #999;
+    cursor: not-allowed;
+}
+
+/* PAYMENT PAGE */
+.payment-box {
+    max-width: 400px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0px 6px 18px rgba(0,0,0,0.1);
+}
+
+.payment-box label {
+    font-weight: 600;
+}
+
+.payment-box input {
+    border-radius: 10px;
+}
+
+.payment-success {
+    text-align: center;
+    padding: 40px;
+}
+
+.payment-success h2 {
+    color: #0b4bb4;
+}
+
+/* TICKET */
+.ticket-box {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 420px;
+    margin: auto;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.ticket-box img {
+    width: 180px;
+    margin: 20px auto;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+    .card, .payment-box, .ticket-box {
+        width: 90%;
+    }
+
+    .seat-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}

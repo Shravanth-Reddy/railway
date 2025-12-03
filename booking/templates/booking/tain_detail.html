@@ -1,0 +1,19 @@
+{% extends 'booking/base.html' %}
+{% block content %}
+
+<h2>{{ train.name }} ({{ train.number }})</h2>
+<p>{{ train.source }} → {{ train.destination }}</p>
+
+<br>
+
+<h3>Available Classes</h3>
+
+{% for c in classes %}
+    <div class="class-card">
+        <h4>{{ c.get_class_code_display }}</h4>
+        <p>Price: ₹{{ c.price }}</p>
+        <a href="{% url 'booking:seat_selection' c.id %}">Select Seats</a>
+    </div>
+{% endfor %}
+
+{% endblock %}

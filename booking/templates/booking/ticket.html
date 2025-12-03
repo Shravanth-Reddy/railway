@@ -1,0 +1,19 @@
+{% extends 'booking/base.html' %}
+{% block content %}
+
+<div class="ticket-box">
+
+    <h2>E-Ticket</h2>
+
+    <p><b>Booking ID:</b> {{ booking.booking_id }}</p>
+    <p><b>Passenger:</b> {{ booking.passenger_name }}</p>
+    <p><b>Train:</b> {{ booking.train.name }} ({{ booking.train.number }})</p>
+
+    <img src="data:image/png;base64,{{ qr_b64 }}" alt="QR Code">
+
+    <button onclick="window.print()" class="btn" style="max-width:200px;margin:auto;">
+        Print Ticket
+    </button>
+</div>
+
+{% endblock %}

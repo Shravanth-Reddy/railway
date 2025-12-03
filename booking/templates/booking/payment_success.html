@@ -1,0 +1,15 @@
+{% extends 'booking/base.html' %}
+{% block content %}
+
+<div class="payment-success">
+    <h2>Payment Successful 🎉</h2>
+
+    <p>Your booking is confirmed.</p>
+    <p>Booking ID: <b>{{ booking.booking_id }}</b></p>
+
+    <a href="{% url 'booking:ticket' booking.booking_id %}" class="btn" style="max-width:250px;margin:auto;">
+        View Ticket
+    </a>
+</div>
+
+{% endblock %}

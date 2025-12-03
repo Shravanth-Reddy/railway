@@ -1,0 +1,5 @@
+Django>=4.2
+qrcode
+Pillow
+django-crispy-forms
+reportlab
